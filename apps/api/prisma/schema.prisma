@@ -1,0 +1,1385 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlserver"
+  url      = env("DATABASE_URL")
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model HRM {
+  Employee_Code     String? @map("Employee Code") @db.NVarChar(255)
+  Employee_Name     String? @map("Employee Name") @db.NVarChar(255)
+  Email_Id          String? @map("Email Id") @db.NVarChar(255)
+  Tattva_Login_id_s String? @map("Tattva Login id's") @db.NVarChar(255)
+  Status            String? @db.NVarChar(255)
+  Location          String? @db.NVarChar(255)
+  Designation       String? @db.NVarChar(255)
+  Shift_Timing      String? @map("Shift Timing") @db.NVarChar(255)
+  Team_Name         String? @map("Team Name") @db.NVarChar(255)
+  Project_Name      String? @map("Project Name") @db.NVarChar(255)
+  Process_Name      String? @map("Process Name") @db.NVarChar(255)
+  Team_Lead_Name    String? @map("Team Lead Name") @db.NVarChar(255)
+  Second_line       String? @map("Second line") @db.NVarChar(255)
+  Reporting_Manager String? @map("Reporting Manager") @db.NVarChar(255)
+
+  @@map("247HRM")
+  @@ignore
+}
+
+// Dummy model to allow Prisma Client generation
+// All real queries use raw SQL since tables lack primary keys
+model Dummy {
+  id   Int    @id @default(autoincrement())
+  name String?
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model hrm_backup {
+  Employee_Code     String? @map("Employee Code") @db.NVarChar(255)
+  Employee_Name     String? @map("Employee Name") @db.NVarChar(255)
+  Email_Id          String? @map("Email Id") @db.NVarChar(255)
+  Tattva_Login_id_s String? @map("Tattva Login id's") @db.NVarChar(255)
+  Status            String? @db.NVarChar(255)
+  Location          String? @db.NVarChar(255)
+  Designation       String? @db.NVarChar(255)
+  Shift_Timing      String? @map("Shift Timing") @db.NVarChar(255)
+  Team_Name         String? @map("Team Name") @db.NVarChar(255)
+  Project_Name      String? @map("Project Name") @db.NVarChar(255)
+  Process_Name      String? @map("Process Name") @db.NVarChar(255)
+  Team_Lead_Name    String? @map("Team Lead Name") @db.NVarChar(255)
+  Second_line       String? @map("Second line") @db.NVarChar(255)
+  Reporting_Manager String? @map("Reporting Manager") @db.NVarChar(255)
+
+  @@map("247hrm_backup")
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Adamas {
+  Location               String? @db.NVarChar(Max)
+  Date                   String? @db.NVarChar(Max)
+  Team_name              String? @db.NVarChar(Max)
+  Emp_Name               String? @map("Emp Name") @db.NVarChar(Max)
+  Billable_Non_Billable  String? @map("Billable/Non Billable") @db.NVarChar(Max)
+  Task_count             Int?    @map("Task count")
+  Time__dec_             Float?  @map("Time (dec)")
+  ATT_Annotations__secs_ Float?  @map("ATT/Annotations (secs)")
+  Billable_Hours         String? @map("Billable Hours") @db.NVarChar(Max)
+  Non_Billable_Hours     String? @map("Non-Billable Hours") @db.NVarChar(Max)
+  Project_Name           String? @map("Project Name") @db.NVarChar(Max)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Adamas_IV {
+  Location               String? @db.NVarChar(Max)
+  Date                   String? @db.NVarChar(Max)
+  Emp_ID                 String? @map("Emp ID") @db.NVarChar(Max)
+  Team_name              String? @db.NVarChar(Max)
+  Emp_Name               String? @map("Emp Name") @db.NVarChar(Max)
+  Billable_Non_Billable  String? @map("Billable/Non Billable") @db.NVarChar(Max)
+  Task_count             Int?    @map("Task count")
+  Time__dec_             String? @map("Time (dec)") @db.NVarChar(Max)
+  ATT_Annotations__secs_ Float?  @map("ATT/Annotations (secs)")
+  Billable_Hours         Float?  @map("Billable Hours")
+  Non_Billable_Hours     Float?  @map("Non-Billable Hours")
+  Project_Name           String? @map("Project Name") @db.NVarChar(Max)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model ATT_data {
+  Date               DateTime? @db.Date
+  users              String?   @db.NVarChar(50)
+  Emp_Name           String?   @map("Emp Name") @db.VarChar(101)
+  Center             String?   @db.VarChar(100)
+  Team_Name          String?   @map("Team Name") @db.VarChar(50)
+  Project_Name       String?   @map("Project Name") @db.VarChar(100)
+  Tasks_completed    Int       @map("Tasks completed")
+  QC_count           Int       @map("QC count")
+  ATT__min_          Int       @map("ATT (min)")
+  QC_ATT             Int       @map("QC ATT")
+  Error__            Int       @map("Error %")
+  Billing_Type       String?   @map("Billing Type") @db.VarChar(12)
+  Billable_Hours     Int       @map("Billable Hours")
+  Non_Billable_Hours Int       @map("Non-Billable Hours")
+  Total_Hours        Int       @map("Total Hours")
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Att1 {
+  Project_Name              String?   @map("Project Name") @db.NVarChar(64)
+  Process_Name              String?   @map("Process Name") @db.NVarChar(64)
+  Date                      DateTime? @db.Date
+  Team_Name                 String?   @map("Team Name") @db.NVarChar(64)
+  Center                    String?   @db.NVarChar(64)
+  Total_Resources_count     Int?      @map("Total Resources count")
+  Available_Resources_count Int?      @map("Available Resources count")
+  Available_Hours           Float?    @map("Available Hours")
+  Leave_Hours               Float?    @map("Leave Hours")
+  Gate_Pass_Hours           Float?    @map("Gate Pass Hours")
+  Category                  String?   @db.NVarChar(25)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Attendance_Diamond {
+  Employee_Code    String? @map("Employee Code") @db.NVarChar(Max)
+  Employee_Name    String? @map("Employee Name") @db.NVarChar(Max)
+  Email_Id         String? @map("Email Id") @db.NVarChar(Max)
+  Tattva_Login_ids String? @map("Tattva Login ids") @db.NVarChar(Max)
+  Status           String? @db.NVarChar(Max)
+  Location         String? @db.NVarChar(Max)
+  Designation      String? @db.NVarChar(Max)
+  Shift_Timing     String? @map("Shift Timing") @db.NVarChar(Max)
+  Team_Name        String? @map("Team Name") @db.NVarChar(Max)
+  Project_Name     String? @map("Project Name") @db.NVarChar(Max)
+  Process_Name     String? @map("Process Name") @db.NVarChar(Max)
+  Team_Lead_Name   String? @map("Team Lead Name") @db.NVarChar(Max)
+  resource         String? @db.NVarChar(65)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Attendance_MatchTool {
+  Date               String? @db.NVarChar(Max)
+  Center             String? @db.NVarChar(Max)
+  Team_Name          String? @map("Team Name") @db.NVarChar(Max)
+  Project_Grouping   String? @map("Project Grouping") @db.NVarChar(Max)
+  Billable_Type      String? @map("Billable Type") @db.NVarChar(Max)
+  Tasks_completed    Float?  @map("Tasks completed")
+  Qc_count           Float?  @map("Qc count")
+  ATT_mins_          Float?  @map("ATT(mins)")
+  QC_ATT             Float?  @map("QC ATT")
+  Error__            Float?  @map("Error %")
+  Billable_Hours     Float?  @map("Billable Hours")
+  Non_Billable_Hours Float?  @map("Non-Billable Hours")
+  Available_Hours    Float?  @map("Available Hours")
+  category           String? @db.NVarChar(Max)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Attendance_Non_DD {
+  Employee_Code String? @map("Employee Code") @db.NVarChar(12)
+  Employee_Name String? @map("Employee Name") @db.NVarChar(65)
+  Status        String? @db.NVarChar(65)
+  Location      String? @db.NVarChar(65)
+  Designation   String? @db.NVarChar(65)
+  Shift_Timing  String? @map("Shift Timing") @db.NVarChar(65)
+  Team_Name     String? @map("Team Name") @db.NVarChar(65)
+  Project_Name  String? @map("Project Name") @db.NVarChar(65)
+  Process_Name  String? @map("Process Name") @db.NVarChar(65)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Audere {
+  Date               String? @db.NVarChar(Max)
+  Emp_Name           String? @map("Emp Name") @db.NVarChar(Max)
+  Center             String? @db.NVarChar(Max)
+  Team_Name          String? @map("Team Name") @db.NVarChar(Max)
+  Tasks_completed    String? @map("Tasks completed") @db.NVarChar(Max)
+  QC_Count           String? @map("QC Count") @db.NVarChar(Max)
+  ATT__min_          String? @map("ATT (min)") @db.NVarChar(Max)
+  QC_ATT             String? @map("QC ATT") @db.NVarChar(Max)
+  Error__            String? @map("Error %") @db.NVarChar(Max)
+  Project_Name       String? @map("Project Name") @db.NVarChar(Max)
+  Process            String? @db.NVarChar(Max)
+  Internal_hours     String? @map("Internal hours") @db.NVarChar(Max)
+  Billable_Hours     String? @map("Billable Hours") @db.NVarChar(Max)
+  Non_Billable_Hours String? @map("Non-Billable Hours") @db.NVarChar(Max)
+  Billable_Type      String? @map("Billable Type") @db.NVarChar(Max)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Audere_IV {
+  Date               String? @db.NVarChar(Max)
+  Emp_Name           String? @map("Emp Name") @db.NVarChar(Max)
+  Center             String? @db.NVarChar(Max)
+  Team_Name          String? @map("Team Name") @db.NVarChar(Max)
+  Tasks_completed    String? @map("Tasks completed") @db.NVarChar(Max)
+  QC_Count           String? @map("QC Count") @db.NVarChar(Max)
+  ATT__min_          String? @map("ATT (min)") @db.NVarChar(Max)
+  QC_ATT             String? @map("QC ATT") @db.NVarChar(Max)
+  Error__            String? @map("Error %") @db.NVarChar(Max)
+  Project_Name       String? @map("Project Name") @db.NVarChar(Max)
+  Process            String? @db.NVarChar(Max)
+  Internal_hours     String? @map("Internal hours") @db.NVarChar(Max)
+  Billable_Hours     String? @map("Billable Hours") @db.NVarChar(Max)
+  Non_Billable_Hours String? @map("Non-Billable Hours") @db.NVarChar(Max)
+  Emp_ID             String? @map("Emp ID") @db.NVarChar(Max)
+  Billable_Type      String? @map("Billable Type") @db.NVarChar(Max)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Backup_projectgrouping {
+  Team_Name          String? @map("Team Name") @db.NVarChar(255)
+  Process_Name       String? @map("Process Name") @db.NVarChar(255)
+  Project_Name       String? @map("Project Name") @db.NVarChar(255)
+  attendance_process String? @db.NVarChar(255)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model backup_Projects {
+  Date            DateTime? @db.Date
+  Emp_Name        String?   @map("Emp Name") @db.NVarChar(100)
+  Center          String?   @db.NVarChar(64)
+  Team_Name       String?   @map("Team Name") @db.NVarChar(64)
+  Tasks_completed Int?      @map("Tasks completed")
+  QC_Count        Int?      @map("QC Count")
+  ATT__min_       Float?    @map("ATT (min)")
+  QC_ATT          Float?    @map("QC ATT")
+  Error__         Float?    @map("Error %")
+  Project_Name    String?   @map("Project Name") @db.NVarChar(255)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model bacup {
+  Date               DateTime? @db.Date
+  Emp_Name           String?   @map("Emp Name") @db.NVarChar(100)
+  Center             String?   @db.NVarChar(64)
+  Team_Name          String?   @map("Team Name") @db.NVarChar(64)
+  Tasks_completed    Int?      @map("Tasks completed")
+  QC_Count           Int?      @map("QC Count")
+  ATT__min_          Float?    @map("ATT (min)")
+  QC_ATT             Float?    @map("QC ATT")
+  Error__            Float?    @map("Error %")
+  Project_Name       String?   @map("Project Name") @db.NVarChar(255)
+  Billable_Type      String?   @map("Billable Type") @db.NVarChar(64)
+  Billable_Hours     Float?    @map("Billable Hours")
+  Non_Billable_Hours Float?    @map("Non-Billable Hours")
+  Total_Hours        Float?    @map("Total Hours")
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model center {
+  team_name String? @db.VarChar(100)
+  center    String? @db.VarChar(100)
+  email     String? @db.VarChar(255)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Designation_Details {
+  emp_id            String?   @db.VarChar(100)
+  emp_name          String?   @db.VarChar(255)
+  tatva_login_email String?   @db.VarChar(255)
+  designation       String?   @db.VarChar(255)
+  center            String?   @db.VarChar(100)
+  valid_from        DateTime? @db.Date
+  valid_to          DateTime? @db.Date
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Designation_Transition_ {
+  SL_no                                                            Int?      @map("SL no")
+  Employee_ID                                                      String?   @map("Employee ID") @db.NVarChar(255)
+  Employee_Name                                                    String?   @map("Employee Name") @db.NVarChar(255)
+  Location                                                         String?   @db.NVarChar(255)
+  Previous_Designation                                             String?   @map("Previous Designation") @db.NVarChar(255)
+  Current_Designation                                              String?   @map("Current Designation") @db.NVarChar(255)
+  Valid_From_date__from_which_the_earlier_designation_was_applicab DateTime? @map("Valid From date (from which the earlier designation was applicab") @db.DateTime
+  Valid_To_date__till_when_the_earlier_designation_was_applicable_ DateTime? @map("Valid To date (till when the earlier designation was applicable)") @db.DateTime
+  F9                                                               String?   @db.NVarChar(255)
+  F10                                                              String?   @db.NVarChar(255)
+  F11                                                              String?   @db.NVarChar(255)
+  F12                                                              String?   @db.NVarChar(255)
+  F13                                                              String?   @db.NVarChar(255)
+  F14                                                              String?   @db.NVarChar(255)
+  F15                                                              String?   @db.NVarChar(255)
+  F16                                                              String?   @db.NVarChar(255)
+  F17                                                              String?   @db.NVarChar(255)
+  F18                                                              String?   @db.NVarChar(255)
+  F19                                                              String?   @db.NVarChar(255)
+  F20                                                              String?   @db.NVarChar(255)
+  F21                                                              String?   @db.NVarChar(255)
+  F22                                                              String?   @db.NVarChar(255)
+  F23                                                              String?   @db.NVarChar(255)
+  F24                                                              String?   @db.NVarChar(255)
+  F25                                                              String?   @db.NVarChar(255)
+
+  @@map("'Designation_Transition'")
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model DI_Global {
+  Date               String? @db.NVarChar(Max)
+  Center             String? @db.NVarChar(Max)
+  Team_Name          String? @map("Team Name") @db.NVarChar(Max)
+  Emp_Name           String? @map("Emp Name") @db.NVarChar(Max)
+  Tasks_Completed    String? @map("Tasks Completed") @db.NVarChar(Max)
+  Process            String? @db.NVarChar(Max)
+  Production_Hrs     String? @map("Production Hrs") @db.NVarChar(Max)
+  ATT_min_           String? @map("ATT(min)") @db.NVarChar(Max)
+  Billable_Type      String? @map("Billable Type") @db.NVarChar(Max)
+  Billable_Hours     String? @map("Billable Hours") @db.NVarChar(Max)
+  Non_Billable_Hours String? @map("Non-Billable Hours") @db.NVarChar(Max)
+  Project_Name       String? @map("Project Name") @db.NVarChar(Max)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model DI_Global_IV {
+  Date               String? @db.NVarChar(Max)
+  Emp_ID             String? @map("Emp ID") @db.NVarChar(Max)
+  Center             String? @db.NVarChar(Max)
+  Team_Name          String? @map("Team Name") @db.NVarChar(Max)
+  Emp_Name           String? @map("Emp Name") @db.NVarChar(Max)
+  Tasks_Completed    String? @map("Tasks Completed") @db.NVarChar(Max)
+  Process            String? @db.NVarChar(Max)
+  Production_Hrs     String? @map("Production Hrs") @db.NVarChar(Max)
+  ATT_min_           String? @map("ATT(min)") @db.NVarChar(Max)
+  Billable_Type      String? @map("Billable Type") @db.NVarChar(Max)
+  Billable_Hours     String? @map("Billable Hours") @db.NVarChar(Max)
+  Non_Billable_Hours String? @map("Non-Billable Hours") @db.NVarChar(Max)
+  Project_Name       String? @map("Project Name") @db.NVarChar(Max)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Editing_Scraping {
+  Date               String? @db.NVarChar(Max)
+  Center             String? @db.NVarChar(Max)
+  Standard_Project   String? @map("Standard Project") @db.NVarChar(Max)
+  Work_Flow_Stages   String? @map("Work Flow Stages") @db.NVarChar(Max)
+  Team_Name          String? @map("Team Name") @db.NVarChar(Max)
+  Project_Grouping   String? @map("Project Grouping") @db.NVarChar(Max)
+  Billable_Type      String? @map("Billable Type") @db.NVarChar(Max)
+  Tasks_completed    Int?    @map("Tasks completed")
+  Qc_count           Int?    @map("Qc count")
+  ATT_mins_          Float?  @map("ATT(mins)")
+  QC_ATT             String? @map("QC ATT") @db.NVarChar(Max)
+  Error_             Float?  @map("Error%")
+  Total_Hours        Float?  @map("Total Hours")
+  Billable_Hours     Float?  @map("Billable Hours")
+  Non_Billable_Hours Float?  @map("Non-Billable Hours")
+  category           String? @db.NVarChar(Max)
+  Emp_ID             String? @map("Emp ID") @db.NVarChar(Max)
+  Emp_Name           String? @map("Emp Name") @db.NVarChar(Max)
+  Email_Id           String? @map("Email Id") @db.NVarChar(Max)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Editingscraping {
+  Date               String? @db.NVarChar(Max)
+  Center             String? @db.NVarChar(Max)
+  Work_Flow_Stages   String? @map("Work Flow Stages") @db.NVarChar(Max)
+  Team_Name          String? @map("Team Name") @db.NVarChar(Max)
+  Project_Grouping   String? @map("Project Grouping") @db.NVarChar(Max)
+  Billable_Type      String? @map("Billable Type") @db.NVarChar(Max)
+  Tasks_completed    Int?    @map("Tasks completed")
+  Qc_count           Int?    @map("Qc count")
+  ATT_mins_          Float?  @map("ATT(mins)")
+  QC_ATT             String? @map("QC ATT") @db.NVarChar(Max)
+  Error_             Float?  @map("Error%")
+  Total_Hours        Float?  @map("Total Hours")
+  Billable_Hours     Float?  @map("Billable Hours")
+  Non_Billable_Hours Float?  @map("Non-Billable Hours")
+  category           String? @db.NVarChar(Max)
+  Emp_ID             String? @map("Emp ID") @db.NVarChar(Max)
+  Emp_Name           String? @map("Emp Name") @db.NVarChar(Max)
+  Email_Id           String? @map("Email Id") @db.NVarChar(Max)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Employee_Names {
+  id       String? @map("_id") @db.VarChar(65)
+  Emp_Name String? @map("Emp Name") @db.VarChar(100)
+
+  @@map("Employee Names")
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Employee_Transitions {
+  Employee_Code        Float?    @map("Employee Code")
+  Employee_Name        String?   @map("Employee Name") @db.NVarChar(255)
+  Old_Team_Name        String?   @map("Old Team Name") @db.NVarChar(255)
+  Tattva_Login_id_s    String?   @map("Tattva Login id's") @db.NVarChar(255)
+  Old_Process_Name     String?   @map("Old Process Name") @db.NVarChar(255)
+  Old_Project_Name     String?   @map("Old Project Name") @db.NVarChar(255)
+  Location             String?   @db.NVarChar(255)
+  New_Team_Name        String?   @map("New Team Name") @db.NVarChar(255)
+  New_Process_Name     String?   @map("New Process Name") @db.NVarChar(255)
+  New_Project_Name     String?   @map("New Project Name") @db.NVarChar(255)
+  Date_of_Transfer     DateTime? @map("Date of Transfer") @db.DateTime
+  Reporting_Manager_TL String?   @map("Reporting Manager/TL") @db.NVarChar(255)
+  HR_Update_Status     String?   @map("HR Update Status") @db.NVarChar(255)
+
+  @@map("Employee Transitions")
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Falcker {
+  Center                String? @db.NVarChar(Max)
+  Date                  String? @db.NVarChar(Max)
+  Tean_Name             String? @map("Tean Name") @db.NVarChar(Max)
+  Name_of_the_Employee  String? @map("Name of the Employee") @db.NVarChar(Max)
+  Billable_Non_Billable String? @map("Billable/Non-Billable") @db.NVarChar(Max)
+  Count                 Int?
+  Internal_hours_dec    Float?  @map("Internal hours dec")
+  ATT                   Float?
+  Billable_Hours        String? @map("Billable Hours") @db.NVarChar(Max)
+  Non_Billable_Hours    String? @map("Non-Billable Hours") @db.NVarChar(Max)
+  Project_Name          String? @map("Project Name") @db.NVarChar(Max)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Falcker_IV {
+  Center                String? @db.NVarChar(Max)
+  Date                  String? @db.NVarChar(Max)
+  Emp_ID                String? @map("Emp ID") @db.NVarChar(Max)
+  Tean_Name             String? @map("Tean Name") @db.NVarChar(Max)
+  Name_of_the_Employee  String? @map("Name of the Employee") @db.NVarChar(Max)
+  Billable_Non_Billable String? @map("Billable/Non-Billable") @db.NVarChar(Max)
+  Count                 Int?
+  Internal_hours_dec    Float?  @map("Internal hours dec")
+  ATT                   Float?
+  Billable_Hours        Float?  @map("Billable Hours")
+  Non_Billable_Hours    Float?  @map("Non-Billable Hours")
+  Project_Name          String? @map("Project Name") @db.NVarChar(Max)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model FF {
+  Date               DateTime? @db.Date
+  Center             String?   @db.NVarChar(100)
+  Team_Name          String?   @map("Team Name") @db.NVarChar(100)
+  Project_Grouping   String?   @map("Project Grouping") @db.NVarChar(100)
+  Billable_Type      String?   @map("Billable Type") @db.NVarChar(50)
+  Tasks_completed    Int?      @map("Tasks completed")
+  Qc_count           Int?      @map("Qc count")
+  ATT__min_          Float?    @map("ATT (min)")
+  QC_ATT             Float?    @map("QC ATT")
+  Error__            Float?    @map("Error %")
+  Billable_Hours     Float?    @map("Billable Hours")
+  Non_Billable_Hours Float?    @map("Non-Billable Hours")
+  Available_Hours    Float?    @map("Available Hours")
+  category           String?   @db.NVarChar(16)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Final_Indivillage_Project_Report {
+  Date               DateTime? @db.Date
+  Center             String?   @db.NVarChar(100)
+  Team_Name          String?   @map("Team Name") @db.NVarChar(100)
+  Project_Grouping   String?   @map("Project Grouping") @db.NVarChar(100)
+  Billable_Type      String?   @map("Billable Type") @db.NVarChar(50)
+  Tasks_completed    Int?      @map("Tasks completed")
+  Qc_count           Int?      @map("Qc count")
+  ATT__min_          Float?    @map("ATT (min)")
+  QC_ATT             Float?    @map("QC ATT")
+  Error__            Float?    @map("Error %")
+  Billable_Hours     Float?    @map("Billable Hours")
+  Non_Billable_Hours Float?    @map("Non-Billable Hours")
+  Available_Hours    Float?    @map("Available Hours")
+  category           String?   @db.NVarChar(16)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Final_Indivillage_Project_Report_Non_DD_temp {
+  Date               DateTime? @db.Date
+  Center             String?   @db.NVarChar(100)
+  Team_Name          String?   @map("Team Name") @db.NVarChar(100)
+  Project_Grouping   String?   @map("Project Grouping") @db.NVarChar(100)
+  Billable_Type      String?   @map("Billable Type") @db.NVarChar(50)
+  Tasks_completed    Int?      @map("Tasks completed")
+  Qc_count           Int?      @map("Qc count")
+  ATT__min_          Float?    @map("ATT (min)")
+  QC_ATT             Float?    @map("QC ATT")
+  Error__            Float?    @map("Error %")
+  Billable_Hours     Float?    @map("Billable Hours")
+  Non_Billable_Hours Float?    @map("Non-Billable Hours")
+  Available_Hours    Float?    @map("Available Hours")
+  category           String?   @db.NVarChar(16)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Final_Indivillage_Project_Report_temp {
+  Date               DateTime? @db.Date
+  Center             String?   @db.NVarChar(100)
+  Team_Name          String?   @map("Team Name") @db.NVarChar(100)
+  Project_Grouping   String?   @map("Project Grouping") @db.NVarChar(100)
+  Billable_Type      String?   @map("Billable Type") @db.NVarChar(50)
+  Tasks_completed    Int?      @map("Tasks completed")
+  Qc_count           Int?      @map("Qc count")
+  ATT__min_          Float?    @map("ATT (min)")
+  QC_ATT             Float?    @map("QC ATT")
+  Error__            Float?    @map("Error %")
+  Billable_Hours     Float?    @map("Billable Hours")
+  Non_Billable_Hours Float?    @map("Non-Billable Hours")
+  Available_Hours    Float?    @map("Available Hours")
+  category           String?   @db.NVarChar(16)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Final_temp {
+  Date               DateTime? @db.Date
+  Center             String?   @db.NVarChar(100)
+  Team_Name          String?   @map("Team Name") @db.NVarChar(100)
+  Project_Grouping   String?   @map("Project Grouping") @db.NVarChar(100)
+  Billable_Type      String?   @map("Billable Type") @db.NVarChar(50)
+  Tasks_completed    Int?      @map("Tasks completed")
+  Qc_count           Int?      @map("Qc count")
+  ATT__min_          Float?    @map("ATT (min)")
+  QC_ATT             Float?    @map("QC ATT")
+  Error__            Float?    @map("Error %")
+  Billable_Hours     Float?    @map("Billable Hours")
+  Non_Billable_Hours Float?    @map("Non-Billable Hours")
+  Available_Hours    Float?    @map("Available Hours")
+  category           String?   @db.NVarChar(16)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model FMC_FieldBoundary {
+  Date               String? @db.NVarChar(Max)
+  Emp_Name           String? @map("Emp Name") @db.NVarChar(Max)
+  Center             String? @db.NVarChar(Max)
+  Team_Name          String? @map("Team Name") @db.NVarChar(Max)
+  Tasks_completed    String? @map("Tasks completed") @db.NVarChar(Max)
+  QC_Count           String? @map("QC Count") @db.NVarChar(Max)
+  ATT__min_          String? @map("ATT (min)") @db.NVarChar(Max)
+  QC_ATT             String? @map("QC ATT") @db.NVarChar(Max)
+  Error__            String? @map("Error %") @db.NVarChar(Max)
+  Project_Name       String? @map("Project Name") @db.NVarChar(Max)
+  Billable_Type      String? @map("Billable Type") @db.NVarChar(Max)
+  Total_Hour         String? @map("Total Hour") @db.NVarChar(Max)
+  Billable_Hours     String? @map("Billable Hours") @db.NVarChar(Max)
+  Non_Billable_Hours String? @map("Non-Billable Hours") @db.NVarChar(Max)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model FMC_FieldBoundary_IV {
+  Date               String? @db.NVarChar(Max)
+  Emp_Name           String? @map("Emp Name") @db.NVarChar(Max)
+  Center             String? @db.NVarChar(Max)
+  Team_Name          String? @map("Team Name") @db.NVarChar(Max)
+  Tasks_completed    String? @map("Tasks completed") @db.NVarChar(Max)
+  QC_Count           String? @map("QC Count") @db.NVarChar(Max)
+  ATT__min_          String? @map("ATT (min)") @db.NVarChar(Max)
+  QC_ATT             String? @map("QC ATT") @db.NVarChar(Max)
+  Error__            String? @map("Error %") @db.NVarChar(Max)
+  Project_Name       String? @map("Project Name") @db.NVarChar(Max)
+  Billable_Type      String? @map("Billable Type") @db.NVarChar(Max)
+  Total_Hour         String? @map("Total Hour") @db.NVarChar(Max)
+  Billable_Hours     String? @map("Billable Hours") @db.NVarChar(Max)
+  Non_Billable_Hours String? @map("Non-Billable Hours") @db.NVarChar(Max)
+  Employee_ID        String? @map("Employee ID") @db.NVarChar(Max)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model FMC_PestAnnotation {
+  Date               String? @db.NVarChar(Max)
+  Emp_Name           String? @map("Emp Name") @db.NVarChar(Max)
+  Center             String? @db.NVarChar(Max)
+  Team_Name          String? @map("Team Name") @db.NVarChar(Max)
+  Tasks_completed    String? @map("Tasks completed") @db.NVarChar(Max)
+  QC_Count           String? @map("QC Count") @db.NVarChar(Max)
+  ATT__min_          String? @map("ATT (min)") @db.NVarChar(Max)
+  QC_ATT             String? @map("QC ATT") @db.NVarChar(Max)
+  Error__            String? @map("Error %") @db.NVarChar(Max)
+  Project_Name       String? @map("Project Name") @db.NVarChar(Max)
+  Task_Type          String? @map("Task Type") @db.NVarChar(Max)
+  Production_in_Dec  String? @map("Production in Dec") @db.NVarChar(Max)
+  Billable_Hours     String? @map("Billable Hours") @db.NVarChar(Max)
+  Non_Billable_Hours String? @map("Non-Billable Hours") @db.NVarChar(Max)
+  Billable_Type      String? @map("Billable Type") @db.NVarChar(Max)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model FMC_PestAnnotation_IV {
+  Date               String? @db.NVarChar(Max)
+  Emp_Name           String? @map("Emp Name") @db.NVarChar(Max)
+  Center             String? @db.NVarChar(Max)
+  Team_Name          String? @map("Team Name") @db.NVarChar(Max)
+  Tasks_completed    String? @map("Tasks completed") @db.NVarChar(Max)
+  QC_Count           String? @map("QC Count") @db.NVarChar(Max)
+  ATT__min_          String? @map("ATT (min)") @db.NVarChar(Max)
+  QC_ATT             String? @map("QC ATT") @db.NVarChar(Max)
+  Error__            String? @map("Error %") @db.NVarChar(Max)
+  Project_Name       String? @map("Project Name") @db.NVarChar(Max)
+  Task_Type          String? @map("Task Type") @db.NVarChar(Max)
+  Production_in_Dec  String? @map("Production in Dec") @db.NVarChar(Max)
+  Billable_Hours     String? @map("Billable Hours") @db.NVarChar(Max)
+  Non_Billable_Hours String? @map("Non-Billable Hours") @db.NVarChar(Max)
+  Employee_ID        String? @db.NVarChar(Max)
+  Billable_Type      String? @map("Billable Type") @db.NVarChar(Max)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model FOCR_Audit {
+  Center                String? @db.NVarChar(Max)
+  Date                  String? @db.NVarChar(Max)
+  Team_Name             String? @map("Team Name") @db.NVarChar(Max)
+  Name                  String? @db.NVarChar(Max)
+  Billable_Non_Billable String? @map("Billable/Non Billable") @db.NVarChar(Max)
+  Tasks_completed       Int?    @map("Tasks completed")
+  Total_time            String? @map("Total time") @db.NVarChar(Max)
+  ATT__min_             String? @map("ATT (min)") @db.NVarChar(Max)
+  Billable_Hours        String? @map("Billable Hours") @db.NVarChar(Max)
+  Non_Billable_Hours    String? @map("Non-Billable Hours") @db.NVarChar(Max)
+  Project_Name          String? @map("Project Name") @db.NVarChar(Max)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model FOCR_Audit_IV {
+  Emp_ID                String? @map("Emp ID") @db.NVarChar(Max)
+  Center                String? @db.NVarChar(Max)
+  Date                  String? @db.NVarChar(Max)
+  Team_Name             String? @map("Team Name") @db.NVarChar(Max)
+  Name                  String? @db.NVarChar(Max)
+  Billable_Non_Billable String? @map("Billable/Non Billable") @db.NVarChar(Max)
+  Tasks_completed       Int?    @map("Tasks completed")
+  Total_time            String? @map("Total time") @db.NVarChar(Max)
+  ATT__min_             String? @map("ATT (min)") @db.NVarChar(Max)
+  Billable_Hours        String? @map("Billable Hours") @db.NVarChar(Max)
+  Non_Billable_Hours    String? @map("Non-Billable Hours") @db.NVarChar(Max)
+  Project_Name          String? @map("Project Name") @db.NVarChar(Max)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model GroceryAudit {
+  Date               String? @db.NVarChar(Max)
+  Emp_Name           String? @map("Emp Name") @db.NVarChar(Max)
+  Center             String? @db.NVarChar(Max)
+  Team_Name          String? @map("Team Name") @db.NVarChar(Max)
+  Tasks_completed    String? @map("Tasks completed") @db.NVarChar(Max)
+  QC_Count           String? @map("QC Count") @db.NVarChar(Max)
+  ATT__min_          String? @map("ATT (min)") @db.NVarChar(Max)
+  QC_ATT             String? @map("QC ATT") @db.NVarChar(Max)
+  Error__            String? @map("Error %") @db.NVarChar(Max)
+  Project_Name       String? @map("Project Name") @db.NVarChar(Max)
+  Billable_Type      String? @map("Billable Type") @db.NVarChar(Max)
+  Billable_Hours     String? @map("Billable Hours") @db.NVarChar(Max)
+  Non_Billable_Hours String? @map("Non-Billable Hours") @db.NVarChar(Max)
+  Project_Name_1     String? @map("Project Name.1") @db.NVarChar(Max)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model GroceryAudit_IV {
+  Date               String? @db.NVarChar(Max)
+  Emp_Name           String? @map("Emp Name") @db.NVarChar(Max)
+  Center             String? @db.NVarChar(Max)
+  Team_Name          String? @map("Team Name") @db.NVarChar(Max)
+  Tasks_completed    String? @map("Tasks completed") @db.NVarChar(Max)
+  QC_Count           String? @map("QC Count") @db.NVarChar(Max)
+  ATT__min_          String? @map("ATT (min)") @db.NVarChar(Max)
+  QC_ATT             String? @map("QC ATT") @db.NVarChar(Max)
+  Error__            String? @map("Error %") @db.NVarChar(Max)
+  Project_Name       String? @map("Project Name") @db.NVarChar(Max)
+  Billable_Type      String? @map("Billable Type") @db.NVarChar(Max)
+  Billable_Hours     String? @map("Billable Hours") @db.NVarChar(Max)
+  Non_Billable_Hours String? @map("Non-Billable Hours") @db.NVarChar(Max)
+  Project_Name_1     String? @map("Project Name.1") @db.NVarChar(Max)
+  EMP_ID             String? @map("EMP ID") @db.NVarChar(Max)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Indi_Temp {
+  Date            DateTime? @db.Date
+  Emp_Name        String?   @map("Emp Name") @db.NVarChar(100)
+  Center          String?   @db.NVarChar(64)
+  Team_Name       String?   @map("Team Name") @db.NVarChar(64)
+  Tasks_completed Int?      @map("Tasks completed")
+  QC_Count        Int?      @map("QC Count")
+  ATT__min_       Float?    @map("ATT (min)")
+  QC_ATT          Float?    @map("QC ATT")
+  Error__         Float?    @map("Error %")
+  Project_Name    String?   @map("Project Name") @db.NVarChar(255)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Indivillage_Attendance_report {
+  Project_Name              String?   @map("Project Name") @db.NVarChar(64)
+  Process_Name              String?   @map("Process Name") @db.NVarChar(64)
+  Date                      DateTime? @db.Date
+  Team_Name                 String?   @map("Team Name") @db.NVarChar(64)
+  Center                    String?   @db.NVarChar(64)
+  Total_Resources_count     Int?      @map("Total Resources count")
+  Available_Resources_count Int?      @map("Available Resources count")
+  Available_Hours           Float?    @map("Available Hours")
+  Leave_Hours               Float?    @map("Leave Hours")
+  Gate_Pass_Hours           Float?    @map("Gate Pass Hours")
+  Category                  String?   @db.NVarChar(25)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Indivillage_Attendance_report_non_DD {
+  Project_Name              String?   @map("Project Name") @db.NVarChar(64)
+  Process_Name              String?   @map("Process Name") @db.NVarChar(64)
+  Date                      DateTime? @db.Date
+  Team_Name                 String?   @map("Team Name") @db.NVarChar(64)
+  Center                    String?   @db.NVarChar(64)
+  Total_Resources_count     Int?      @map("Total Resources count")
+  Available_Resources_count Float?    @map("Available Resources count")
+  Available_Hours           Float?    @map("Available Hours")
+  Leave_Hours               Float?    @map("Leave Hours")
+  Gate_Pass_Hours           Float?    @map("Gate Pass Hours")
+  Category                  String?   @db.NVarChar(25)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Indivillage_Attendance_report_non_DD_temp {
+  Project_Name              String?   @map("Project Name") @db.NVarChar(64)
+  Process_Name              String?   @map("Process Name") @db.NVarChar(64)
+  Date                      DateTime? @db.Date
+  Team_Name                 String?   @map("Team Name") @db.NVarChar(64)
+  Center                    String?   @db.NVarChar(64)
+  Total_Resources_count     Int?      @map("Total Resources count")
+  Available_Resources_count Int?      @map("Available Resources count")
+  Aailable_Hours            Float?    @map("Aailable Hours")
+  Leave_Hours               Float?    @map("Leave Hours")
+  Gate_Pass_Hours           Float?    @map("Gate Pass Hours")
+  Category                  String?   @db.NVarChar(25)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Indivillage_Attendance_report_temp {
+  Project_Name              String?   @map("Project Name") @db.NVarChar(64)
+  Process_Name              String?   @map("Process Name") @db.NVarChar(64)
+  Date                      DateTime? @db.Date
+  Team_Name                 String?   @map("Team Name") @db.NVarChar(64)
+  Center                    String?   @db.NVarChar(64)
+  Total_Resources_count     Int?      @map("Total Resources count")
+  Available_Resources_count Float?    @map("Available Resources count")
+  Available_Hours           Float?    @map("Available Hours")
+  Leave_Hours               Float?    @map("Leave Hours")
+  Gate_Pass_Hours           Float?    @map("Gate Pass Hours")
+  Category                  String?   @db.NVarChar(25)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Indivillage_projects {
+  Date               DateTime? @db.Date
+  Emp_Name           String?   @map("Emp Name") @db.NVarChar(100)
+  Center             String?   @db.NVarChar(64)
+  Team_Name          String?   @map("Team Name") @db.NVarChar(64)
+  Tasks_completed    Int?      @map("Tasks completed")
+  QC_Count           Int?      @map("QC Count")
+  ATT__min_          Float?    @map("ATT (min)")
+  QC_ATT             Float?    @map("QC ATT")
+  Error__            Float?    @map("Error %")
+  Project_Name       String?   @map("Project Name") @db.NVarChar(255)
+  Billable_Type      String?   @map("Billable Type") @db.NVarChar(64)
+  Billable_Hours     Float?    @map("Billable Hours")
+  Non_Billable_Hours Float?    @map("Non-Billable Hours")
+  Total_Hours        Float?    @map("Total Hours")
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Indivillage_Projects_Test {
+  Date               String? @db.NVarChar(Max)
+  Emp_ID             String? @map("Emp ID") @db.NVarChar(Max)
+  Emp_Name           String? @map("Emp Name") @db.NVarChar(Max)
+  Center             String? @db.NVarChar(Max)
+  Team_Name          String? @map("Team Name") @db.NVarChar(Max)
+  Tasks_completed    Int?    @map("Tasks completed")
+  QC_Count           Int?    @map("QC Count")
+  ATT__min_          Float?  @map("ATT (min)")
+  QC_ATT             Float?  @map("QC ATT")
+  Error__            Float?  @map("Error %")
+  Project_Name       String? @map("Project Name") @db.NVarChar(Max)
+  Billable_Type      String? @map("Billable Type") @db.NVarChar(Max)
+  Billable_Hours     Float?  @map("Billable Hours")
+  Non_Billable_Hours Float?  @map("Non-Billable Hours")
+  Total_Hours        Float?  @map("Total Hours")
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model ITA_Taranis_overstory_projects {
+  Date               DateTime? @db.Date
+  Emp_Name           String?   @map("Emp Name") @db.NVarChar(100)
+  Center             String?   @db.NVarChar(64)
+  Team_Name          String?   @map("Team Name") @db.NVarChar(64)
+  Tasks_completed    Int?      @map("Tasks completed")
+  QC_Count           Int?      @map("QC Count")
+  ATT__min_          Float?    @map("ATT (min)")
+  QC_ATT             Float?    @map("QC ATT")
+  Error__            Float?    @map("Error %")
+  Project_Name       String?   @map("Project Name") @db.NVarChar(255)
+  Billable_Type      String?   @map("Billable Type") @db.NVarChar(64)
+  Billable_Hours     Float?    @map("Billable Hours")
+  Non_Billable_Hours Float?    @map("Non-Billable Hours")
+  Total_Hours        Float?    @map("Total Hours")
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model IV_Non_DD_reconcilation {
+  Date              DateTime? @db.Date
+  Project_Grouping  String?   @map("Project Grouping") @db.NVarChar(100)
+  IV_count          Int?
+  spreadsheet_count Int?
+  issue             String?   @db.NVarChar(100)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model MatchTool_Emp {
+  S_NO     Float?  @map("S#NO")
+  EMP_ID   String? @map("EMP ID") @db.NVarChar(255)
+  EMP_NAME String? @map("EMP NAME") @db.NVarChar(255)
+  EMAIL_ID String? @map("EMAIL ID") @db.NVarChar(255)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Menu_PhotoScraping {
+  Date               String? @db.NVarChar(Max)
+  Center             String? @db.NVarChar(Max)
+  Team_Name          String? @map("Team Name") @db.NVarChar(Max)
+  Emp_ID             String? @map("Emp ID") @db.NVarChar(Max)
+  Emp_Name           String? @map("Emp Name") @db.NVarChar(Max)
+  Standard_Project   String? @map("Standard Project") @db.NVarChar(Max)
+  Attendance         String? @db.NVarChar(Max)
+  Work_Flow_Stages   String? @map("Work Flow Stages") @db.NVarChar(Max)
+  Tasks_Completed    Int?    @map("Tasks Completed")
+  Total_Hours        String? @map("Total Hours") @db.NVarChar(Max)
+  ATT_mins_          String? @map("ATT(mins)") @db.NVarChar(Max)
+  Error__            Float?  @map("Error %")
+  Billable_Type      String? @map("Billable Type") @db.NVarChar(Max)
+  Project_Grouping   String? @map("Project Grouping") @db.NVarChar(Max)
+  Category           String? @db.NVarChar(Max)
+  Billable_Hours     String? @map("Billable Hours") @db.NVarChar(Max)
+  Non_Billable_Hours String? @map("Non-Billable Hours") @db.NVarChar(Max)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Menu_QA {
+  Date            String? @db.NVarChar(Max)
+  Location        String? @db.NVarChar(Max)
+  Team_Name       String? @map("Team Name") @db.NVarChar(Max)
+  Emp_ID          String? @map("Emp ID") @db.NVarChar(Max)
+  Emp_Name        String? @map("Emp Name") @db.NVarChar(Max)
+  Files_Completed Int?    @map("Files Completed")
+  Error__         Float?  @map("Error %")
+  Billable_Hours  Float?  @map("Billable Hours")
+  ATT_mins_       Float?  @map("ATT(mins)")
+  Billable_Type   String? @map("Billable Type") @db.NVarChar(Max)
+  Project_Name    String? @map("Project Name") @db.NVarChar(Max)
+  Category        String? @db.NVarChar(Max)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Merged_Temp {
+  Date            DateTime? @db.DateTime
+  Name            String?   @db.NVarChar(500)
+  Team_Name       String?   @db.NVarChar(500)
+  Tasks_completed Float?
+  ATT_min         Float?
+  QC_Count        Float?
+  QC_ATT          Float?
+  Error_Percent   Float?
+  Project_Name    String?   @db.NVarChar(500)
+  Center          String?   @db.NVarChar(500)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model NoScan {
+  Date               String? @db.NVarChar(Max)
+  Emp_Name           String? @map("Emp Name") @db.NVarChar(Max)
+  Center             String? @db.NVarChar(Max)
+  Team_Name          String? @map("Team Name") @db.NVarChar(Max)
+  Tasks_completed    String? @map("Tasks completed") @db.NVarChar(Max)
+  QC_Count           String? @map("QC Count") @db.NVarChar(Max)
+  ATT__min_          String? @map("ATT (min)") @db.NVarChar(Max)
+  QC_ATT             String? @map("QC ATT") @db.NVarChar(Max)
+  Error__            String? @map("Error %") @db.NVarChar(Max)
+  Project_Name       String? @map("Project Name") @db.NVarChar(Max)
+  Level              String? @db.NVarChar(Max)
+  Total_time         String? @map("Total time") @db.NVarChar(Max)
+  Billable_Hours     String? @map("Billable Hours") @db.NVarChar(Max)
+  Non_Billable_Hours String? @map("Non-Billable Hours") @db.NVarChar(Max)
+  Billable_Type      String? @map("Billable Type") @db.NVarChar(Max)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model NoScan_IV {
+  Date               String? @db.NVarChar(Max)
+  Emp_Name           String? @map("Emp Name") @db.NVarChar(Max)
+  Center             String? @db.NVarChar(Max)
+  Team_Name          String? @map("Team Name") @db.NVarChar(Max)
+  Tasks_completed    String? @map("Tasks completed") @db.NVarChar(Max)
+  QC_Count           String? @map("QC Count") @db.NVarChar(Max)
+  ATT__min_          String? @map("ATT (min)") @db.NVarChar(Max)
+  QC_ATT             String? @map("QC ATT") @db.NVarChar(Max)
+  Error__            String? @map("Error %") @db.NVarChar(Max)
+  Project_Name       String? @map("Project Name") @db.NVarChar(Max)
+  Level              String? @db.NVarChar(Max)
+  Total_time         String? @map("Total time") @db.NVarChar(Max)
+  Billable_Hours     String? @map("Billable Hours") @db.NVarChar(Max)
+  Non_Billable_Hours String? @map("Non-Billable Hours") @db.NVarChar(Max)
+  Emp_ID             String? @map("Emp ID") @db.NVarChar(Max)
+  Billable_Type      String? @map("Billable Type") @db.NVarChar(Max)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model ObjectDetect {
+  Date               String? @db.NVarChar(Max)
+  Emp_Name           String? @map("Emp Name") @db.NVarChar(Max)
+  Center             String? @db.NVarChar(Max)
+  Team_Name          String? @map("Team Name") @db.NVarChar(Max)
+  Tasks_completed    String? @map("Tasks completed") @db.NVarChar(Max)
+  QC_Count           String? @map("QC Count") @db.NVarChar(Max)
+  ATT__min_          String? @map("ATT (min)") @db.NVarChar(Max)
+  Error__            String? @map("Error %") @db.NVarChar(Max)
+  Level              String? @db.NVarChar(Max)
+  Total_time         String? @map("Total time") @db.NVarChar(Max)
+  Billable_Type      String? @map("Billable Type") @db.NVarChar(Max)
+  Billable_Hours     String? @map("Billable Hours") @db.NVarChar(Max)
+  Non_Billable_Hours String? @map("Non-Billable Hours") @db.NVarChar(Max)
+  Project_Name       String? @map("Project Name") @db.NVarChar(Max)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Project_Assignment {
+  Emp_Id     Int?      @map("Emp Id")
+  Project_Id String?   @map("Project Id") @db.NVarChar(50)
+  Valid_From DateTime? @map("Valid From") @db.Date
+  Valid_To   DateTime? @map("Valid To") @db.Date
+
+  @@unique([Emp_Id, Project_Id, Valid_From, Valid_To], map: "UQ_ProjectAssignment")
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Project_Classification {
+  S_No                      Float?  @map("S#No")
+  Project_name              String? @map("Project name") @db.NVarChar(255)
+  Process_Name              String? @map("Process Name") @db.NVarChar(255)
+  Billable_Non_Billable     String? @map("Billable/Non Billable") @db.NVarChar(255)
+  Project_Status            String? @map("Project Status") @db.NVarChar(255)
+  POC_                      String? @map("POC ") @db.NVarChar(255)
+  POC_Billable_Non_Billable String? @map("POC Billable/Non Billable") @db.NVarChar(255)
+  Remarks                   String? @db.NVarChar(255)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Project_Details {
+  emp_id            Int?
+  emp_name          String?   @db.VarChar(255)
+  tatva_login_email String?   @db.VarChar(255)
+  Project_name      String?   @db.VarChar(255)
+  Client_name       String?   @db.VarChar(100)
+  Project_Type      String?   @db.VarChar(255)
+  valid_from        DateTime? @db.Date
+  valid_to          DateTime? @db.Date
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Project_Details1 {
+  emp_id            String?   @db.VarChar(100)
+  emp_name          String?   @db.VarChar(255)
+  tatva_login_email String?   @db.VarChar(255)
+  Project_name      String?   @db.VarChar(255)
+  Client_name       String?   @db.VarChar(100)
+  Project_Type      String?   @db.VarChar(255)
+  valid_from        DateTime? @db.Date
+  valid_to          DateTime? @db.Date
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Project_Error_Summary {
+  Date         DateTime? @db.Date
+  Project_Name String?   @map("Project Name") @db.VarChar(Max)
+  Avg_Error_   Float?    @map("Avg_Error%")
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model project_grouping {
+  Team_Name          String? @map("Team Name") @db.NVarChar(255)
+  Process_Name       String? @map("Process Name") @db.NVarChar(255)
+  Project_Name       String? @map("Project Name") @db.NVarChar(255)
+  attendance_process String? @db.NVarChar(255)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Project_grouping_NonDD {
+  Process_Name String? @map("Process Name") @db.NVarChar(255)
+  Project_Name String? @map("Project Name") @db.NVarChar(255)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model ProjectError_Summary {
+  Date               String? @db.VarChar(Max)
+  Project_Name       String? @map("Project Name") @db.VarChar(Max)
+  Avg_Error_         Float?  @map("Avg_Error%")
+  Justify__Comments_ String? @map("Justify (Comments)") @db.VarChar(Max)
+  Project_Type       String? @map("Project Type") @db.NVarChar(20)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model ProjectError_Summary_DD {
+  Date               DateTime? @db.Date
+  Project_Name       String?   @map("Project Name") @db.NVarChar(100)
+  Avg_Error_         Float?    @map("Avg_Error%")
+  Justify__Comments_ String?   @map("Justify (Comments)")
+  Project_Type       String?   @map("Project Type") @db.NVarChar(25)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Projectgrouping_NonDD {
+  Process_Name String? @map("Process Name") @db.NVarChar(255)
+  Project_Name String? @map("Project Name") @db.NVarChar(255)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model projects {
+  id       String? @map("_id") @db.VarChar(50)
+  name     String? @db.VarChar(100)
+  Category String? @db.VarChar(25)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Projects_IV {
+  Project_Id                    String? @map("Project Id") @db.NVarChar(50)
+  Project_Name                  String? @map("Project Name") @db.NVarChar(255)
+  Client_Name                   String? @map("Client Name") @db.NVarChar(255)
+  Billable_Poc_Ongoing_Projects String? @map("Billable/Poc/Ongoing Projects") @db.NVarChar(100)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Projects_IV_Group {
+  Project_Group_Id              String? @db.NVarChar(50)
+  Project_Group_Name            String? @db.NVarChar(100)
+  Project_Id                    String? @map("Project Id") @db.NVarChar(50)
+  Project_Name                  String? @map("Project Name") @db.NVarChar(255)
+  Client_Name                   String? @map("Client Name") @db.NVarChar(255)
+  Billable_Poc_Ongoing_Projects String? @map("Billable/Poc/Ongoing Projects") @db.NVarChar(100)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model projecttasks {
+  id               String? @map("_id") @db.VarChar(50)
+  name             String? @db.VarChar(100)
+  project          String? @db.VarChar(50)
+  level            String? @db.VarChar(25)
+  validation_count Int?
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Reeldata {
+  Location              String? @db.NVarChar(Max)
+  Date                  String? @db.NVarChar(Max)
+  Team                  String? @db.NVarChar(Max)
+  Name                  String? @db.NVarChar(Max)
+  Billable_Non_Billable String? @map("Billable/Non-Billable") @db.NVarChar(Max)
+  Task_Count            Int?    @map("Task Count")
+  Time                  Float?
+  ATT__mins_            Float?  @map("ATT (mins)")
+  Billable_Hours        String? @map("Billable Hours") @db.NVarChar(Max)
+  Non_Billable_Hours    String? @map("Non-Billable Hours") @db.NVarChar(Max)
+  Project_Name          String? @map("Project Name") @db.NVarChar(Max)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Reeldata_IV {
+  Location              String? @db.NVarChar(Max)
+  Date                  String? @db.NVarChar(Max)
+  Emp_ID                String? @map("Emp ID") @db.NVarChar(Max)
+  Team                  String? @db.NVarChar(Max)
+  Name                  String? @db.NVarChar(Max)
+  Billable_Non_Billable String? @map("Billable/Non-Billable") @db.NVarChar(Max)
+  Task_Count            Int?    @map("Task Count")
+  Time                  Float?
+  ATT__mins_            Float?  @map("ATT (mins)")
+  Billable_Hours        Float?  @map("Billable Hours")
+  Non_Billable_Hours    Float?  @map("Non-Billable Hours")
+  Project_Name          String? @map("Project Name") @db.NVarChar(Max)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Sentera {
+  Center            String? @db.NVarChar(Max)
+  Team_Name         String? @map("Team Name") @db.NVarChar(Max)
+  Date              String? @db.NVarChar(Max)
+  Emp_Name          String? @map("Emp Name") @db.NVarChar(Max)
+  Tasks_completed   Int?    @map("Tasks completed")
+  QC_Count          String? @map("QC Count") @db.NVarChar(Max)
+  Billable          String? @db.NVarChar(Max)
+  ATT_min_          Float?  @map("ATT(min)")
+  Non_Billable_Hour String? @map("Non-Billable Hour") @db.NVarChar(Max)
+  Billable_Hour     String? @map("Billable Hour") @db.NVarChar(Max)
+  Project_Name      String? @map("Project Name") @db.NVarChar(Max)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Sentera_IV {
+  Employee_ID       String? @map("Employee ID") @db.NVarChar(Max)
+  Center            String? @db.NVarChar(Max)
+  Team_Name         String? @map("Team Name") @db.NVarChar(Max)
+  Date              String? @db.NVarChar(Max)
+  Emp_Name          String? @map("Emp Name") @db.NVarChar(Max)
+  Tasks_completed   Int?    @map("Tasks completed")
+  QC_Count          String? @map("QC Count") @db.NVarChar(Max)
+  Billable          String? @db.NVarChar(Max)
+  ATT_min_          String? @map("ATT(min)") @db.NVarChar(Max)
+  Non_Billable_Hour String? @map("Non-Billable Hour") @db.NVarChar(Max)
+  Billable_Hour     String? @map("Billable Hour") @db.NVarChar(Max)
+  Project_Name      String? @map("Project Name") @db.NVarChar(Max)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Syndigo {
+  Date               String? @db.NVarChar(Max)
+  Emp_Name           String? @map("Emp Name") @db.NVarChar(Max)
+  Center             String? @db.NVarChar(Max)
+  Team_Name          String? @map("Team Name") @db.NVarChar(Max)
+  Tasks_completed    String? @map("Tasks completed") @db.NVarChar(Max)
+  QC_Count           String? @map("QC Count") @db.NVarChar(Max)
+  ATT__min_          String? @map("ATT (min)") @db.NVarChar(Max)
+  QC_ATT             String? @map("QC ATT") @db.NVarChar(Max)
+  Error__            String? @map("Error %") @db.NVarChar(Max)
+  Project_Name       String? @map("Project Name") @db.NVarChar(Max)
+  Billable_Type      String? @map("Billable Type") @db.NVarChar(Max)
+  Billable_Hours     String? @map("Billable Hours") @db.NVarChar(Max)
+  Non_Billable_Hours String? @map("Non-Billable Hours") @db.NVarChar(Max)
+  Available_Hours    String? @map("Available Hours") @db.NVarChar(Max)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Syndigo_IV {
+  Date               String? @db.NVarChar(Max)
+  Emp_Name           String? @map("Emp Name") @db.NVarChar(Max)
+  Center             String? @db.NVarChar(Max)
+  Team_Name          String? @map("Team Name") @db.NVarChar(Max)
+  Tasks_completed    String? @map("Tasks completed") @db.NVarChar(Max)
+  QC_Count           String? @map("QC Count") @db.NVarChar(Max)
+  ATT__min_          String? @map("ATT (min)") @db.NVarChar(Max)
+  QC_ATT             String? @map("QC ATT") @db.NVarChar(Max)
+  Error__            String? @map("Error %") @db.NVarChar(Max)
+  Project_Name       String? @map("Project Name") @db.NVarChar(Max)
+  Billable_Type      String? @map("Billable Type") @db.NVarChar(Max)
+  Billable_Hours     String? @map("Billable Hours") @db.NVarChar(Max)
+  Non_Billable_Hours String? @map("Non-Billable Hours") @db.NVarChar(Max)
+  Available_Hours    String? @map("Available Hours") @db.NVarChar(Max)
+  Emp_ID             String? @map("Emp ID") @db.NVarChar(Max)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Team_Details {
+  emp_id            String?   @db.VarChar(100)
+  emp_name          String?   @db.VarChar(255)
+  tatva_login_email String?   @db.VarChar(255)
+  center            String?   @db.VarChar(100)
+  team_name         String?   @db.VarChar(255)
+  valid_from        DateTime? @db.Date
+  valid_to          DateTime? @db.Date
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model teams {
+  id                String? @map("_id") @db.VarChar(50)
+  name              String? @db.VarChar(50)
+  shift             String? @db.NVarChar(25)
+  category          String? @db.NVarChar(25)
+  resource_category String? @db.NVarChar(8)
+  active            String? @db.VarChar(8)
+  team_leader       String? @db.VarChar(50)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model Tempo {
+  Date               DateTime? @db.Date
+  Center             String?   @db.VarChar(100)
+  email              String?   @db.VarChar(50)
+  Team_Name          String?   @map("Team Name") @db.VarChar(50)
+  Project_Grouping   String?   @map("Project Grouping") @db.NVarChar(255)
+  Billable_Type      String?   @map("Billable Type") @db.VarChar(12)
+  Tasks_completed    Int?      @map("Tasks completed")
+  Qc_count           Int?      @map("Qc count")
+  ATT__min_          Float?    @map("ATT (min)")
+  QC_ATT             Int       @map("QC ATT")
+  Error__            Decimal?  @map("Error %") @db.Decimal(28, 12)
+  Billable_Hours     Float?    @map("Billable Hours")
+  Non_Billable_Hours Float?    @map("Non-Billable Hours")
+  Available_Hours    Float?    @map("Available Hours")
+  category           String?   @db.NVarChar(25)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model uploads {
+  id            String? @map("_id") @db.NVarChar(64)
+  name          String? @db.NVarChar(300)
+  project       String? @db.NVarChar(64)
+  created_date  String? @db.NVarChar(64)
+  SLA_date      String? @db.NVarChar(64)
+  owner         String? @db.NVarChar(64)
+  billable      String? @db.NVarChar(64)
+  bussinessId   String? @db.NVarChar(200)
+  finished_date String? @db.NVarChar(64)
+  marketplace   String? @db.NVarChar(30)
+  mx_level      String? @db.NVarChar(30)
+  priority      String? @db.NVarChar(30)
+  request_type  String? @db.NVarChar(255)
+  taxonomy      String? @db.NVarChar(200)
+  vendor        String? @db.VarChar(25)
+
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model userLevelAnalysis {
+  table                      String?   @db.NVarChar(25)
+  Date                       DateTime? @db.Date
+  Users                      String?   @db.NVarChar(50)
+  ProjectTask                String?   @db.NVarChar(50)
+  Upload                     String?   @db.NVarChar(50)
+  count_of_tasks_completed   Int?
+  count_of_Experted_tasks    Int?
+  Number_of_hours_Worked     Float?
+  multi_record_count         Int?
+  count_of_qctasks_completed Int?
+  qc_verdict                 Int?
+  working_hours              String?   @db.NVarChar(20)
+
+  @@index([Date], map: "IX_UserLevelAnalysis_Date")
+  @@index([Users], map: "IX_UserLevelAnalysis_Users")
+  @@ignore
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model users {
+  id        String? @map("_id") @db.VarChar(50)
+  email     String? @db.VarChar(50)
+  firstName String? @db.VarChar(50)
+  lastName  String? @db.VarChar(50)
+  team      String? @db.VarChar(50)
+
+  @@ignore
+}
